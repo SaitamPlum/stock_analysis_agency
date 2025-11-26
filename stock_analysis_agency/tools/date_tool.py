@@ -7,4 +7,5 @@ def get_current_date() -> str:
     Returns:
         str: The current date.
     """
+    print(f"Today is: {datetime.date.today().isoformat()}")
     return datetime.date.today().isoformat()

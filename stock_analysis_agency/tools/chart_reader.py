@@ -1,6 +1,6 @@
 import yfinance as yf
 from datetime import datetime
-from typing import List, Dict, Union, Any
+from typing import Any
 
 
 def get_yahoo_chart_data(
