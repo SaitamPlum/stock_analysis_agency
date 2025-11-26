@@ -1,4 +1,4 @@
-from google.adk.agents import LlmAgent
+from google.adk.agents import LlmAgent, ParallelAgent, SequentialAgent
 from google.adk.models import Gemini
 from google.adk.tools import AgentTool
 
@@ -20,7 +20,8 @@ chart_analyzing_agent = LlmAgent(
         AgentTool(agent=chart_agent),
         AgentTool(agent=search_agent),
         get_current_date
-    ]
+    ],
+    output_key="chart_analysis"
 )
 
 news_analyzing_agent = LlmAgent(
@@ -35,5 +36,34 @@ news_analyzing_agent = LlmAgent(
         AgentTool(agent=news_agent),
         AgentTool(agent=search_agent),
         get_current_date
-    ]
+    ],
+    output_key="news_analysis"
+)
+
+parallel_analyzing_agent = ParallelAgent(
+    name="parallel_analyzing_agent",
+    sub_agents=[news_analyzing_agent, chart_analyzing_agent],
+)
+
+aggregator_agent = LlmAgent(
+    name="aggregator_agent",
+    model=Gemini(
+        model="gemini-2.5-flash-lite",
+        retry_options=retry_config
+    ),
+    instruction="""Combine these three analysis findings into a single executive summary:
+
+    **News Analysis:**
+    {news_analysis}
+    
+    **Price Analysis:**
+    {chart_analysis}
+
+    Your summary should highlight common themes, surprising connections, and the most important key takeaways from all analysis. """,
+    output_key="stock_summary",
+)
+
+stock_analyzing_agent = SequentialAgent(
+    name="stock_analyzing_agent",
+    sub_agents=[parallel_analyzing_agent, aggregator_agent],
 )

@@ -3,7 +3,7 @@ from google.adk.models import Gemini
 from google.adk.tools import AgentTool
 
 from .config.retry_config import retry_config
-from .departments.analyzing_department import news_analyzing_agent, chart_analyzing_agent
+from .departments.analyzing_department import stock_analyzing_agent, news_analyzing_agent, chart_analyzing_agent
 from .departments.gathering_department import search_agent
 from .tools.date_tool import get_current_date
 
@@ -22,6 +22,7 @@ root_agent = LlmAgent(
         AgentTool(agent=search_agent),
         AgentTool(agent=news_analyzing_agent),
         AgentTool(agent=chart_analyzing_agent),
+        AgentTool(agent=stock_analyzing_agent),
         get_current_date
     ]
 )

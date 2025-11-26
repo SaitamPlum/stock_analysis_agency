@@ -71,10 +71,8 @@ if __name__ == "__main__":
         run_session(
             runner,
             [
-                "How did the alphabet stock close on the 25th of November 2025?",
-                "Please summerize the latest news of Alphabet.",
-                "What is the price trend for the last month?",
+                "How did Alphabet perform last month?"
             ],
-            "stateful-agentic-session",
+            "stock-analysis-session",
         )
     )
