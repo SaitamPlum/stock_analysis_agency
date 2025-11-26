@@ -1,4 +1,5 @@
 from dotenv import load_dotenv
+from google.adk.plugins import LoggingPlugin
 
 # Load environment variables from .env file
 load_dotenv()
@@ -16,7 +17,7 @@ USER_ID = "default"
 
 session_service = InMemorySessionService()
 
-runner = Runner(agent=root_agent, app_name=APP_NAME, session_service=session_service)
+runner = Runner(agent=root_agent, app_name=APP_NAME, session_service=session_service, plugins=[LoggingPlugin()])
 
 async def run_session(
     runner_instance: Runner,
