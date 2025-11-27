@@ -72,7 +72,8 @@ if __name__ == "__main__":
         run_session(
             runner,
             [
-                "How did Alphabet perform last month?"
+                "How did Alphabet perform last month?",
+                "Give me a summary of the latest news for Alphabet"
             ],
             "stock-analysis-session",
         )
