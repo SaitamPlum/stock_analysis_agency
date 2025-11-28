@@ -1,4 +1,7 @@
 # Stock Analysis Agency
+
+![stock_analysis_agency](stock_analysis_agency.png)
+
 This capstone project is part of the "5-Day AI Agents Intensive Course with Google"
 
 Category: Enterprise Agents
@@ -22,7 +25,7 @@ The project can be tested with the adk web
 adk web
 ```
 
-or can be tested programmatically with the manual_test.py
+or can be tested programmatically with the test.py
 ```bash
 python test.py
 ```
